@@ -1,0 +1,184 @@
+[
+  {
+    "id": "T01",
+    "design": "DM",
+    "goal": "Cold miss",
+    "addresses": [
+      0
+    ],
+    "expected": "M",
+    "actual": "M",
+    "status": "PASS"
+  },
+  {
+    "id": "T02",
+    "design": "DM",
+    "goal": "Alamat berulang",
+    "addresses": [
+      0,
+      0
+    ],
+    "expected": "MH",
+    "actual": "MH",
+    "status": "PASS"
+  },
+  {
+    "id": "T03",
+    "design": "DM",
+    "goal": "Spatial locality satu blok",
+    "addresses": [
+      0,
+      4,
+      8
+    ],
+    "expected": "MHH",
+    "actual": "MHH",
+    "status": "PASS"
+  },
+  {
+    "id": "T04",
+    "design": "DM",
+    "goal": "Conflict direct-mapped",
+    "addresses": [
+      0,
+      256,
+      0,
+      256
+    ],
+    "expected": "MMMM",
+    "actual": "MMMM",
+    "status": "PASS"
+  },
+  {
+    "id": "T05",
+    "design": "SA",
+    "goal": "Dua way menampung dua blok",
+    "addresses": [
+      0,
+      256,
+      0,
+      256
+    ],
+    "expected": "MMHH",
+    "actual": "MMHH",
+    "status": "PASS"
+  },
+  {
+    "id": "T06",
+    "design": "SA",
+    "goal": "LRU menggeser blok paling lama",
+    "addresses": [
+      0,
+      128,
+      0,
+      256,
+      128
+    ],
+    "expected": "MMHMM; eviksi blok 8 di akses 4",
+    "actual": "MMHMM; eviksi blok 8 di akses 4",
+    "status": "PASS"
+  },
+  {
+    "id": "T07",
+    "design": "DM",
+    "goal": "Batas kapasitas 16 line",
+    "addresses": [
+      0,
+      16,
+      32,
+      48,
+      64,
+      80,
+      96,
+      112,
+      128,
+      144,
+      160,
+      176,
+      192,
+      208,
+      224,
+      240,
+      0,
+      256,
+      0
+    ],
+    "expected": "MMMMMMMMMMMMMMMMHMM; eviksi blok 0 di akses 18",
+    "actual": "MMMMMMMMMMMMMMMMHMM; eviksi blok 0 di akses 18",
+    "status": "PASS"
+  },
+  {
+    "id": "T08",
+    "design": "SA",
+    "goal": "Alamat maksimum 4095",
+    "addresses": [
+      4095,
+      4095
+    ],
+    "expected": "MH",
+    "actual": "MH",
+    "status": "PASS"
+  },
+  {
+    "id": "T09",
+    "design": "XOR",
+    "goal": "XOR memecah konflik stride",
+    "addresses": [
+      0,
+      128,
+      256,
+      384,
+      512,
+      640,
+      768,
+      896,
+      0,
+      128,
+      256,
+      384,
+      512,
+      640,
+      768,
+      896
+    ],
+    "expected": "MMMMMMMMHHHHHHHH",
+    "actual": "MMMMMMMMHHHHHHHH",
+    "status": "PASS"
+  },
+  {
+    "id": "T10",
+    "design": "XOR",
+    "goal": "Tiga blok bentrok pada XOR set 0",
+    "addresses": [
+      0,
+      144,
+      288,
+      0
+    ],
+    "expected": "MMMM; eviksi blok 0 di akses 3",
+    "actual": "MMMM; eviksi blok 0 di akses 3",
+    "status": "PASS"
+  },
+  {
+    "id": "T11",
+    "design": "DM",
+    "goal": "Validasi alamat batas (di atas maksimum)",
+    "addresses": [
+      4096
+    ],
+    "expected": "ValueError",
+    "actual": "ValueError",
+    "status": "PASS"
+  },
+  {
+    "id": "T12",
+    "design": "DM",
+    "goal": "Validasi alamat batas (negatif)",
+    "addresses": [
+      -1
+    ],
+    "expected": "ValueError",
+    "actual": "ValueError",
+    "status": "PASS"
+  }
+]

@@ -9,7 +9,8 @@ tiga organisasi cache pada empat pola akses memori:
 | `SA` | 2-way set-associative, LRU, 8 set (usulan awal) | 2 siklus |
 | `XOR` | 2-way LRU dengan index `(b mod S) XOR ((b div S) mod S)` (revisi) | 3 siklus |
 
-Desain tambahan `SA32` (2-way LRU, blok 32 B) = revisi ukuran blok; tampil sebagai tabel terpisah.
+Desain tambahan `SA32` (2-way LRU, blok 32 B) adalah revisi ukuran blok; hasilnya tampil sebagai
+tabel terpisah dan tidak mengubah tabel utama.
 
 Parameter baku: kapasitas 256 B, blok 16 B, alamat 12 bit, miss penalty 50 siklus, 1.024 akses
 per workload, seed 42, cache kosong di awal. Memori utama abstrak: `f(A) = (37*A + 11) mod 256`;
@@ -24,14 +25,13 @@ cache_factory.py           pembuat cache dari nama desain
 workload.py                sequential, random, strided, conflict
 metrics.py                 HR, MR, AMAT, estimasi biaya relatif
 visualization.py           grafik (matplotlib)
-main.py                    CLI: run | sequence | experiments | web
-web_dashboard.py           dashboard web lokal
+main.py                    CLI: run | sequence | experiments
 run_tests.py               12 uji fungsional T01-T12
-CHANGELOG.md               riwayat versi (SA -> XOR)
+CHANGELOG.md               riwayat versi (SA -> XOR -> blok 32 B)
 results/                   keluaran eksperimen (CSV, JSON, PNG)
 ```
 
-## Menjalankan (PowerShell atau terminal VS Code)
+## Menjalankan (PowerShell, CMD, atau terminal VS Code)
 Buka folder proyek, lalu di terminal (di VS Code: menu **Terminal > New Terminal**):
 
 ```powershell
@@ -46,15 +46,21 @@ Perintah lain:
 ```powershell
 python main.py run --design XOR --workload strided --n 1024 --show 16 --csv results\trace_xor_strided.csv
 python main.py run --design DM --workload random --seed 7
-python main.py run --design SA --workload sequential --block 32      # ubah konfigurasi
-python main.py sequence --design SA 0 128 0 256 128                  # pola H/M kustom (T06)
-python main.py sequence --design DM 4096                             # contoh ValueError
-python main.py web                                                   # http://127.0.0.1:8000
+python main.py run --design SA32 --workload sequential              # revisi blok 32 B
+python main.py sequence --design SA 0 128 0 256 128                 # pola H/M kustom (T06)
+python main.py sequence --design DM 4096                            # contoh ValueError
 ```
-Pilihan: `--design DM|SA|XOR`, `--workload sequential|random|strided|conflict`, `--n`, `--seed`,
+Pilihan: `--design DM|SA|XOR|SA32`, `--workload sequential|random|strided|conflict`, `--n`, `--seed`,
 `--stride`, `--count` (jumlah blok strided), `--capacity`, `--block`, `--addr-bits`, `--show`, `--csv`.
-Dashboard web: pilih desain, pola akses, jumlah akses, seed, stride, kapasitas, blok; menampilkan
-hit/miss/AMAT, klasifikasi miss, status cache, 100 akses pertama, dan unduhan CSV jejak penuh.
+
+## Berkas keluaran
+| Berkas | Dibuat oleh | Isi |
+|---|---|---|
+| `test_results.json`, `testing_results.xlsx` | `run_tests.py` | hasil 12 skenario (xlsx perlu openpyxl; tanpa itu dibuat `.csv`) |
+| `results/experiment_results.csv`, `.json` | `main.py experiments` | 12 baris: 4 workload x 3 desain |
+| `results/experiment_block32.csv` | `main.py experiments` | revisi blok 16 B -> 32 B |
+| `results/fig_hit_rate_amat.png`, `fig_miss_breakdown.png` | `main.py experiments` | grafik (perlu matplotlib) |
+| berkas `--csv` | `main.py run` | jejak penuh tiap akses |
 
 ## Keluaran yang diharapkan (seed 42)
 `python main.py experiments` menghasilkan, antara lain: Strided DM/SA 0,00% HR, XOR 99,22% HR
